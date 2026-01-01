@@ -1,0 +1,29 @@
+# env
+.venv/
+.env
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+
+# unsloth / torch caches
+unsloth_compiled_cache/
+.cache/
+torch_extensions/
+
+# training outputs
+outputs/
+runs/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+
+# data
+data/raw/
+data/processed/
+*.jsonl
+
+# notebooks
+.ipynb_checkpoints/

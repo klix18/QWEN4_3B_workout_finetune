@@ -1,0 +1,97 @@
+# lora_4b_qwen3-4b_v1.yaml
+# QLoRA + PEFT config for Qwen/Qwen3-4B-Instruct-2507
+# Designed to work with train_qwen3_4b_workout_qlora.py (keys match exactly).
+
+# -----------------------
+# Experiment identity
+# -----------------------
+run_name: qwen3_4b_workout_lora_v1
+seed: 42
+
+# -----------------------
+# Model loading
+# -----------------------
+# For Qwen3 on HF, trust_remote_code is typically not required.
+# If you hit model class/template issues, set this true.
+trust_remote_code: false
+
+# -----------------------
+# Data / tokenization
+# -----------------------
+# Keep this modest unless you KNOW you need long context in your dataset.
+# 2048 is safest for quick iteration. Consider 4096 if samples are long.
+max_seq_length: 2048
+
+# Holdout split (fraction). 0.02 = 2% eval.
+eval_ratio: 0.02
+
+# -----------------------
+# QLoRA (bitsandbytes 4-bit)
+# -----------------------
+# Best practice defaults for QLoRA.
+bnb_4bit_quant_type: nf4
+bnb_4bit_use_double_quant: true
+# Use bfloat16 on modern NVIDIA GPUs (Ampere+). If unsupported, switch to float16.
+bnb_4bit_compute_dtype: bfloat16
+
+# -----------------------
+# LoRA adapter config
+# -----------------------
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+# If you omit this list, the script will default to a good Qwen/Llama-style set.
+# Keeping it explicit is best practice for reproducibility.
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - up_proj
+  - down_proj
+  - gate_proj
+
+# -----------------------
+# Training hyperparameters
+# -----------------------
+# For small datasets + instruction tuning, 2e-4 is common for QLoRA.
+learning_rate: 2.0e-4
+
+# Prefer epochs if you don’t know dataset size. If you set max_steps, it overrides epochs.
+num_train_epochs: 3
+
+# For a 4B model in 4-bit, these are usually safe:
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+
+# Effective batch size = batch_size * grad_accum * num_gpus
+gradient_accumulation_steps: 8
+
+# Stabilizers
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+
+# Memory / speed
+gradient_checkpointing: true
+
+# Precision
+bf16: true
+fp16: false
+
+# Optimizer — best practice for QLoRA is paged AdamW 8-bit
+optim: paged_adamw_8bit
+lr_scheduler_type: cosine
+
+# Logging / checkpointing
+logging_steps: 10
+save_steps: 200
+eval_steps: 200
+save_total_limit: 2
+
+# -----------------------
+# Pilot settings (sanity run)
+# -----------------------
+# The script will train on 5 examples for `pilot_max_steps` steps.
+pilot_max_steps: 30
