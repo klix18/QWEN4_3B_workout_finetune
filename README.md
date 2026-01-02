@@ -1,5 +1,21 @@
 # Workout Coach Fine-Tuning
 
+## klix18/qwen3-4b-workout-lora-sft.
+### just the SFT model, performance is not as good as base
+## klix18/qwen3_4b_workout_lora_dpo_small
+### dpo on like 20 preference pairs, did not do eval
+## klix18/qwen3_4b_workout_lora_dpo_main
+### dpo on like 500+ preference pairs, has the best performance but has overfitting issues
+## qwen3_4b_workout_lora_dpo_second
+### reducing hyperparameters in attempt to reduce overfitting, but ended up under training
+## qwen3_4b_workout_lora_dpo_third
+### slightely upped the hyperparamters, but very similar results to second
+
+evals 
+/home/jovyan/work/Part_01_FineTuning_enhanced/evals/3_dpo_evals.json
+/home/jovyan/work/Part_01_FineTuning_enhanced/evals/base_dpo-second_evals.json
+indicate that second performs best
+
 Finetune a 4–8B parameter language model on workout coaching data. This skeleton keeps paths and scripts organized for data prep, LoRA/QLoRA training, and later serving.
 
 ## Layout
